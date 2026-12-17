@@ -1,0 +1,18 @@
+[Unit]
+Description=Forward legacy user-level HTTPS_PROXY port to scoped MITM layer
+After=network-online.target google-mitm.service
+Wants=network-online.target google-mitm.service
+
+[Service]
+Type=simple
+# Self-updating desktop apps often relaunch directly and inherit user-level HTTPS_PROXY.
+# Forwarding that port guarantees every launch path reaches the scoped MITM layer.
+# IMPORTANT: systemctl mask any retired proxy daemon previously bound to LEGACY_PORT.
+Environment=LEGACY_PORT=10802
+Environment=MITM_PORT=8080
+ExecStart=/usr/bin/socat TCP-LISTEN:${LEGACY_PORT},fork,reuseaddr,keepalive TCP:127.0.0.1:${MITM_PORT}
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

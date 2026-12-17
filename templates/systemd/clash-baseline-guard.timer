@@ -1,0 +1,11 @@
+[Unit]
+Description=Check and self-heal Clash/mihomo baseline every 2 minutes
+
+[Timer]
+OnBootSec=20s
+OnUnitActiveSec=120s
+AccuracySec=30s
+Unit=clash-baseline-guard.service
+
+[Install]
+WantedBy=timers.target

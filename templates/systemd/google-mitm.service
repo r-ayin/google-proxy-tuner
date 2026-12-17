@@ -1,0 +1,21 @@
+[Unit]
+Description=Scoped Google MITM rewrite layer (allow-hosts + WebChannel passthrough)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Always use Type=simple (never oneshot + nohup, which systemd cgroup kills on exit).
+# Restrict TLS interception strictly to target Google eligibility hosts so all other
+# HTTPS domains pass through transparently with native upstream certificates.
+ExecStart=/usr/local/bin/mitmdump \
+  --listen-host 0.0.0.0 --listen-port 8080 \
+  --mode upstream:http://127.0.0.1:7890 \
+  --allow-hosts (^|.*[.])(aicode|.*cloudcode-pa)[.]googleapis[.]com(:[0-9]+)?$ \
+  --ignore-hosts jetski-webchannel[.]googleapis[.]com \
+  --scripts /opt/google-proxy-tuner/mitm_google_rewrite.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

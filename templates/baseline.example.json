@@ -1,0 +1,104 @@
+{
+  "clash_api": "http://127.0.0.1:9090",
+  "config_path": "/mnt/c/Users/<YOUR_USER>/AppData/Roaming/<CLASH_APP>/config.yaml",
+  "profile_path": "/mnt/c/Users/<YOUR_USER>/AppData/Roaming/<CLASH_APP>/profiles/<PROFILE_ID>.yaml",
+  "reload_config_path": "C:\\Users\\<YOUR_USER>\\AppData\\Roaming\\<CLASH_APP>\\config.yaml",
+  "mode": "rule",
+  "ipv6": false,
+  "remove_tun_inet6": true,
+  "tun": {
+    "enable": true,
+    "device": "MihomoTun",
+    "stack": "mixed",
+    "mtu": 1500,
+    "gso": false,
+    "auto-route": true,
+    "dns-hijack": ["any:53"]
+  },
+  "custom_groups": [
+    {
+      "name": "Tunnel-Relay",
+      "type": "select",
+      "proxies": [
+        "US-Relay-Trojan-01",
+        "US-Relay-Trojan-02",
+        "JP-Relay-Trojan-01",
+        "DIRECT"
+      ]
+    }
+  ],
+  "rotation_group": {
+    "name": "Auto-Rotation",
+    "blocked_regex": "HK|香港|RU|俄罗斯|Broken-Node",
+    "prefer_first": ["US-Relay-Trojan-02", "US-Relay-Trojan-01"],
+    "prefer_last": ["US-Google-Clean-Exit"],
+    "region_order": ["US", "美国", "JP", "日本", "SG", "新加坡", "TW", "台湾"]
+  },
+  "remove_nodes_from_groups": [
+    "Broken-Stream-Node"
+  ],
+  "pin_first_node": {
+    "Google-Overseas": "US-Google-Clean-Exit"
+  },
+  "lock_groups": {
+    "Google-Overseas": "US-Google-Clean-Exit",
+    "Tunnel-Relay": "US-Relay-Trojan-01"
+  },
+  "close_stale_chain_regex": "HK|香港",
+  "remove_rules": [
+    "DOMAIN-SUFFIX,opencode.ai,Google-Overseas"
+  ],
+  "top_rules": [
+    "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
+    "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve",
+    "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve",
+    "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve",
+    "IP-CIDR,100.64.0.0/10,DIRECT,no-resolve",
+    "IP-CIDR,203.0.113.10/32,DIRECT,no-resolve",
+    "IP-CIDR,198.51.100.20/32,Tunnel-Relay,no-resolve",
+    "DOMAIN-SUFFIX,opencode.ai,Auto-Rotation",
+    "DOMAIN-SUFFIX,deepseek.com,DIRECT",
+    "DOMAIN-SUFFIX,weixin.qq.com,DIRECT",
+    "DOMAIN-SUFFIX,qq.com,DIRECT",
+    "DOMAIN-SUFFIX,wechat.com,DIRECT",
+    "DOMAIN-SUFFIX,servicewechat.com,DIRECT",
+    "DOMAIN-SUFFIX,weixinbridge.com,DIRECT",
+    "DOMAIN-SUFFIX,feishu.cn,DIRECT",
+    "DOMAIN-SUFFIX,feishucdn.com,DIRECT",
+    "DOMAIN-SUFFIX,larkoffice.com,DIRECT",
+    "DOMAIN-SUFFIX,aliyuncs.com,DIRECT",
+    "DOMAIN-SUFFIX,aliyun.com,DIRECT",
+    "DOMAIN-SUFFIX,google.com,Google-Overseas",
+    "DOMAIN-SUFFIX,googleapis.com,Google-Overseas",
+    "DOMAIN-SUFFIX,googleusercontent.com,Google-Overseas",
+    "DOMAIN-SUFFIX,googledrive.com,Google-Overseas",
+    "DOMAIN-SUFFIX,gstatic.com,Google-Overseas",
+    "DOMAIN-SUFFIX,gvt1.com,Google-Overseas",
+    "DOMAIN-SUFFIX,gvt2.com,Google-Overseas",
+    "DOMAIN-SUFFIX,ggpht.com,Google-Overseas",
+    "DOMAIN-SUFFIX,withgoogle.com,Google-Overseas",
+    "DOMAIN-SUFFIX,google.dev,Google-Overseas",
+    "DOMAIN-SUFFIX,antigravity.google,Google-Overseas",
+    "DOMAIN-KEYWORD,antigravity,Google-Overseas",
+    "DOMAIN-KEYWORD,jetski,Google-Overseas",
+    "DOMAIN-SUFFIX,goog,Google-Overseas",
+    "DOMAIN-SUFFIX,1e100.net,Google-Overseas",
+    "DOMAIN-SUFFIX,g.co,Google-Overseas",
+    "DOMAIN-SUFFIX,goo.gl,Google-Overseas",
+    "DOMAIN-SUFFIX,ai.dev,Google-Overseas",
+    "DOMAIN-SUFFIX,pkg.dev,Google-Overseas",
+    "DOMAIN-SUFFIX,gcr.io,Google-Overseas",
+    "DOMAIN-SUFFIX,firebaseapp.com,Google-Overseas",
+    "DOMAIN-SUFFIX,web.app,Google-Overseas",
+    "DOMAIN-SUFFIX,flutter.dev,Google-Overseas",
+    "DOMAIN-SUFFIX,dart.dev,Google-Overseas",
+    "DOMAIN-SUFFIX,pub.dev,Google-Overseas",
+    "DOMAIN-SUFFIX,kaggle.com,Google-Overseas",
+    "DOMAIN-SUFFIX,anthropic.com,Google-Overseas",
+    "DOMAIN-SUFFIX,claude.ai,Google-Overseas",
+    "DOMAIN-SUFFIX,openai.com,Google-Overseas",
+    "DOMAIN-SUFFIX,chatgpt.com,Google-Overseas",
+    "DOMAIN-SUFFIX,github.com,Google-Overseas",
+    "DOMAIN-SUFFIX,githubusercontent.com,Google-Overseas"
+  ]
+}

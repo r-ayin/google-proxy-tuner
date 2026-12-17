@@ -1,0 +1,10 @@
+# Save as C:\Users\<YOUR_USER>\.wslconfig in UTF-8 WITHOUT BOM!
+# A UTF-8 BOM silently breaks [wsl2] section parsing and falls back to NAT.
+[wsl2]
+networkingMode=mirrored
+dnsTunneling=true
+autoProxy=true
+
+[experimental]
+autoMemoryReclaim=gradual
+sparseVhd=true

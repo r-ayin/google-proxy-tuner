@@ -1,0 +1,6 @@
+[Unit]
+Description=Enforce Clash/mihomo baseline and lock Google exit group
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/google-proxy-tuner/ensure_clash_baseline.py --spec /etc/google-proxy-tuner/baseline.json
